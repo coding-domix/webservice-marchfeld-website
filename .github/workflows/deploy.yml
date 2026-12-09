@@ -1,8 +1,7 @@
 name: Build & Deploy (GitHub Pages)
 
-# Baut bei jedem Push. Veröffentlicht wird erst, wenn die Repository-Variable
-# PAGES_AKTIV = true gesetzt ist (Settings → Secrets and variables → Actions → Variables)
-# oder der Workflow manuell gestartet wird. So bleibt die Live-Schaltung eine bewusste Entscheidung.
+# Baut bei jedem Push/PR und veröffentlicht bei Push auf main über GitHub Pages.
+# Voraussetzung: Settings → Pages → Source = „GitHub Actions“.
 on:
   push:
     branches: [main]
@@ -29,7 +28,7 @@ jobs:
           cache: npm
       - name: Pages konfigurieren
         id: pages
-        if: github.event_name != 'pull_request' && (vars.PAGES_AKTIV == 'true' || github.event_name == 'workflow_dispatch')
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
       - run: npm ci
       - name: Build
@@ -45,7 +44,7 @@ jobs:
 
   deploy:
     needs: build
-    if: github.event_name != 'pull_request' && (vars.PAGES_AKTIV == 'true' || github.event_name == 'workflow_dispatch')
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

@@ -20,13 +20,10 @@ Offene bzw. noch zu bestätigende Angaben: siehe [OFFEN.md](OFFEN.md).
 
 Der Workflow `.github/workflows/deploy.yml` baut bei jedem Push. **Veröffentlicht wird erst nach bewusster Freigabe.**
 
-1. Repository auf **Public** stellen (GitHub Pages ist im Gratis-Plan nur für öffentliche Repos verfügbar):
-   Settings → General → Danger Zone → Change visibility.
-2. Settings → Pages → *Build and deployment* → Source: **GitHub Actions**.
-3. Settings → Secrets and variables → Actions → Variables → **New repository variable** `PAGES_AKTIV` = `true`.
-4. Actions → „Build & Deploy (GitHub Pages)“ → *Run workflow*.
-   Die Seite ist dann unter `https://coding-domix.github.io/webservice-marchfeld-website/` erreichbar
-   (mit `noindex`, solange sie unter dem Unterpfad läuft).
+1. Repository muss **Public** sein (GitHub Pages im Gratis-Plan).
+2. Settings → Pages → *Build and deployment* → Source: **GitHub Actions** (einmalig).
+3. Jeder Push auf `main` baut und veröffentlicht die Seite automatisch (Actions → „Build & Deploy“).
+   Unter `https://coding-domix.github.io/webservice-marchfeld-website/` läuft sie mit `noindex`, mit eigener Domain ohne Unterpfad und indexierbar.
 
 ## Eigene Domain webservice-marchfeld.at (IONOS)
 
