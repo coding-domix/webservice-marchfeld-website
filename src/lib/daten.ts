@@ -59,7 +59,7 @@ export const abo = {
     { leistung: "Technische Aktualisierung und Sicherheitsupdates", basis: true, pflege: true },
     { leistung: "Datensicherung über den Versionsverlauf", basis: true, pflege: true },
     { leistung: "Erreichbarkeits- und SSL-Überwachung", basis: true, pflege: true },
-    { leistung: "Inhaltliche Änderungen (Öffnungszeiten, Texte, Fotos, Preise)", basis: "45 €/Std.", pflege: "30 Min./Monat inkl." },
-    { leistung: "Reaktionszeit auf Änderungswünsche", basis: "5 Werktage", pflege: "3 Werktage" },
+    { leistung: "Domain inbegriffen (vermittelt und verwaltet, Inhaber sind Sie)", basis: "–", pflege: true },
+    { leistung: "Inhaltliche Änderungen (Öffnungszeiten, Texte, Fotos, Preise)", basis: "45 €/Std.", pflege: "1 Runde/Monat, bis ca. 1 Std." },
   ],
 };
