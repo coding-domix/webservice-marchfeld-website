@@ -1,0 +1,114 @@
+---
+import { nav, firma } from "../lib/daten";
+import { pfad } from "../lib/pfad";
+interface Props { startseite?: boolean }
+const { startseite = false } = Astro.props;
+const href = (id: string) => (startseite ? `#${id}` : pfad(`#${id}`));
+---
+<header id="kopf" class="fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,box-shadow] duration-500">
+  <div class="wrap flex h-[72px] items-center justify-between gap-6">
+    <a href={startseite ? "#top" : pfad()} class="group flex items-center gap-2.5">
+      <span aria-hidden="true" class="grid size-8 place-items-center rounded-[10px] bg-ink font-serif text-[19px] leading-none text-peach transition-transform duration-500 group-hover:rotate-[-6deg]">W</span>
+      <span class="font-serif text-[19px] leading-none tracking-[-0.01em]">Webservice <span class="text-muted">Marchfeld</span></span>
+    </a>
+
+    <nav aria-label="Hauptnavigation" class="hidden lg:block">
+      <ul class="flex items-center gap-1 text-[15px]">
+        {nav.filter((n) => n.id !== "kontakt").map((n) => (
+          <li><a href={href(n.id)} data-spy={n.id} class="nav-link relative rounded-full px-3.5 py-2 text-ink/80 transition-colors hover:text-ink">{n.text}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href={href("kontakt")} class="btn btn-fill hidden !min-h-10 !px-5 !text-[15px] sm:inline-flex">Kostenlos anfragen</a>
+      <button id="menue-knopf" type="button" class="relative grid size-11 place-items-center rounded-full lg:hidden" aria-expanded="false" aria-controls="menue" aria-label="Menü öffnen">
+        <span class="burger" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobiles Vollbild-Menü mit Blur -->
+<div id="menue" class="menue fixed inset-0 z-40 lg:hidden" hidden>
+  <div class="absolute inset-0 bg-white/75 backdrop-blur-2xl"></div>
+  <nav aria-label="Mobile Navigation" class="wrap relative flex h-full flex-col justify-between pb-10 pt-28">
+    <ul class="space-y-1">
+      {nav.map((n, i) => (
+        <li class="menue-eintrag" style={`--i:${i}`}>
+          <a href={href(n.id)} class="group flex items-baseline justify-between border-b border-ink/10 py-4 font-serif text-[clamp(34px,9vw,48px)] leading-tight tracking-[-0.015em]">
+            {n.text}
+            <span aria-hidden="true" class="font-sans text-sm text-muted">0{i + 1}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="menue-eintrag flex flex-wrap gap-3" style={`--i:${nav.length}`}>
+      <a href={href("kontakt")} class="btn btn-fill">Kostenlos anfragen</a>
+      <a href={`mailto:${firma.email}`} class="btn btn-ghost">E-Mail schreiben</a>
+    </div>
+  </nav>
+</div>
+
+<style>
+  #kopf.gescrollt { background: rgb(255 255 255 / .78); backdrop-filter: saturate(1.4) blur(16px); -webkit-backdrop-filter: saturate(1.4) blur(16px); box-shadow: 0 1px 0 rgb(23 25 28 / .06); }
+  .nav-link::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 5px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease-out-soft); }
+  .nav-link:hover::after, .nav-link[aria-current="true"]::after { transform: scaleX(1); }
+  .nav-link[aria-current="true"] { color: var(--color-ink); }
+
+  .burger { position: relative; display: block; width: 22px; height: 12px; }
+  .burger span { position: absolute; left: 0; width: 100%; height: 1.5px; border-radius: 2px; background: var(--color-ink); transition: transform .45s var(--ease-out-soft), top .45s var(--ease-out-soft); }
+  .burger span:first-child { top: 0; }
+  .burger span:last-child { top: 10.5px; }
+  [aria-expanded="true"] .burger span:first-child { top: 5.25px; transform: rotate(45deg); }
+  [aria-expanded="true"] .burger span:last-child { top: 5.25px; transform: rotate(-45deg); }
+
+  .menue { opacity: 0; transition: opacity .45s var(--ease-out-soft); }
+  .menue.offen { opacity: 1; }
+  .menue-eintrag { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease-out-soft), transform .6s var(--ease-out-soft); transition-delay: calc(80ms + var(--i) * 55ms); }
+  .menue.offen .menue-eintrag { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .menue, .menue-eintrag { transition: none; transform: none; }
+  }
+</style>
+
+<script>
+  const kopf = document.getElementById("kopf")!;
+  const knopf = document.getElementById("menue-knopf")!;
+  const menue = document.getElementById("menue")!;
+
+  const scroll = () => kopf.classList.toggle("gescrollt", window.scrollY > 8 || !menue.hidden);
+  scroll();
+  window.addEventListener("scroll", scroll, { passive: true });
+
+  const setze = (auf: boolean) => {
+    knopf.setAttribute("aria-expanded", String(auf));
+    knopf.setAttribute("aria-label", auf ? "Menü schließen" : "Menü öffnen");
+    document.documentElement.style.overflow = auf ? "hidden" : "";
+    if (auf) {
+      menue.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => menue.classList.add("offen")));
+      menue.querySelector<HTMLAnchorElement>("a")?.focus({ preventScroll: true });
+    } else {
+      menue.classList.remove("offen");
+      setTimeout(() => { if (knopf.getAttribute("aria-expanded") === "false") menue.hidden = true; scroll(); }, 450);
+    }
+    scroll();
+  };
+  knopf.addEventListener("click", () => setze(knopf.getAttribute("aria-expanded") !== "true"));
+  menue.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setze(false)));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && knopf.getAttribute("aria-expanded") === "true") { setze(false); knopf.focus(); } });
+  window.matchMedia("(min-width: 1024px)").addEventListener("change", (m) => { if (m.matches) setze(false); });
+
+  // Scroll-Spy: aktiven Abschnitt in der Navigation markieren
+  const links = document.querySelectorAll<HTMLAnchorElement>("[data-spy]");
+  const abschnitte = [...links].map((l) => document.getElementById(l.dataset.spy!)).filter(Boolean) as HTMLElement[];
+  if (abschnitte.length && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((eintraege) => {
+      for (const e of eintraege) {
+        if (e.isIntersecting) links.forEach((l) => l.setAttribute("aria-current", String(l.dataset.spy === e.target.id)));
+      }
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    abschnitte.forEach((a) => io.observe(a));
+  }
+</script>

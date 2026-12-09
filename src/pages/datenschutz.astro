@@ -1,0 +1,33 @@
+---
+import Recht from "../layouts/Recht.astro";
+import { firma } from "../lib/daten";
+---
+<Recht titel="Datenschutzerklärung" beschreibung="Datenschutzerklärung von Webservice Marchfeld: keine Cookies, kein Tracking, Hosting über GitHub Pages." stand="Dezember 2026">
+  <h2>Kurz zusammengefasst</h2>
+  <ul>
+    <li>Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Werkzeuge.</li>
+    <li>Schriften und Bilder werden direkt von dieser Website geladen, nicht von fremden Servern (kein Google Fonts, keine CDNs).</li>
+    <li>Es gibt kein Kontaktformular. Daten erhalte ich nur, wenn Sie mich selbst per E-Mail, Telefon oder WhatsApp kontaktieren.</li>
+  </ul>
+
+  <h2>Verantwortlicher</h2>
+  <p>{firma.inhaber}, {firma.name}<br />{firma.strasse}, {firma.plz} {firma.ort}, {firma.land}<br />
+  Telefon: <a href={`tel:${firma.telefonLink}`}>{firma.telefon}</a><br />
+  E-Mail für Datenschutzanfragen: <a href={`mailto:${firma.emailDatenschutz}`}>{firma.emailDatenschutz}</a></p>
+
+  <h2>Hosting über GitHub Pages</h2>
+  <p>Diese Website wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Website verarbeitet GitHub technisch notwendige Daten, insbesondere Ihre IP-Adresse, Datum und Uhrzeit des Abrufs, die aufgerufene Adresse sowie Browser- und Geräteinformationen. Laut GitHub wird die IP-Adresse von Besucherinnen und Besuchern aus Sicherheitsgründen protokolliert.</p>
+  <p>Rechtsgrundlage ist mein berechtigtes Interesse an einer sicheren und zuverlässigen Bereitstellung der Website (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übermittelt werden. GitHub ist nach dem EU-U.S. Data Privacy Framework zertifiziert; die Übermittlung stützt sich auf den Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Näheres: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
+
+  <h2>Kontakt per E-Mail oder Telefon</h2>
+  <p>Wenn Sie mich kontaktieren, verarbeite ich Ihre Angaben (z. B. Name, Betrieb, E-Mail-Adresse, Telefonnummer, Inhalt der Nachricht), um Ihre Anfrage zu beantworten und gegebenenfalls ein Angebot zu erstellen. Rechtsgrundlage ist die Durchführung vorvertraglicher Maßnahmen (Art. 6 Abs. 1 lit. b DSGVO) bzw. mein berechtigtes Interesse an der Beantwortung von Anfragen (Art. 6 Abs. 1 lit. f DSGVO).</p>
+  <p>Mein E-Mail-Postfach wird von der IONOS SE, Elgendorfer Str. 57, 56410 Montabaur, Deutschland, als Auftragsverarbeiter betrieben.</p>
+  <p>Anfragen, aus denen kein Auftrag entsteht, lösche ich, sobald sie erledigt sind, spätestens nach 12 Monaten. Entsteht ein Auftrag, bewahre ich die geschäftsrelevanten Unterlagen für die gesetzliche Aufbewahrungsfrist von 7 Jahren auf (§ 132 BAO).</p>
+
+  <h2>Kontakt über WhatsApp</h2>
+  <p>Der WhatsApp-Knopf ist ein einfacher Link. Erst wenn Sie ihn anklicken, werden Sie zu WhatsApp weitergeleitet; vorher werden keine Daten an WhatsApp übertragen. Schreiben Sie mir über WhatsApp, verarbeitet die WhatsApp Ireland Limited (Meta) Ihre Daten nach deren eigenen Bestimmungen. Wenn Sie das nicht möchten, erreichen Sie mich gern per E-Mail oder Telefon.</p>
+
+  <h2>Ihre Rechte</h2>
+  <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung Ihrer Daten, auf Datenübertragbarkeit sowie das Recht, der Verarbeitung auf Grundlage berechtigter Interessen zu widersprechen (Art. 15–21 DSGVO). Schreiben Sie dazu einfach an <a href={`mailto:${firma.emailDatenschutz}`}>{firma.emailDatenschutz}</a>.</p>
+  <p>Wenn Sie der Meinung sind, dass die Verarbeitung Ihrer Daten gegen das Datenschutzrecht verstößt, können Sie sich bei der Aufsichtsbehörde beschweren. In Österreich ist das die Datenschutzbehörde, Barichgasse 40–42, 1030 Wien, <a href="https://www.dsb.gv.at" rel="noopener">www.dsb.gv.at</a>.</p>
+</Recht>

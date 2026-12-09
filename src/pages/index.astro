@@ -1,0 +1,412 @@
+---
+import "@fontsource-variable/source-serif-4/wght-italic.css";
+import { Picture } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { firma, pakete, abo } from "../lib/daten";
+import portrait from "../assets/portrait.jpg";
+import portraitQuadrat from "../assets/portrait-quadrat.jpg";
+
+const zeile1 = "Websites für Betriebe aus dem Marchfeld.".split(" ");
+const zeile2 = "Einfach, schön, fair.".split(" ");
+
+// Lighthouse-Wert dieser Seite (Performance, mobil) – nach jeder größeren Änderung mit `npm run qa` prüfen
+const lighthouse = 100;
+const ringLen = 2 * Math.PI * 26;
+
+const leistungen = [
+  { icon: "tempo", titel: "Schnell & barrierearm", text: "Vor jedem Livegang prüfe ich Ladezeit, Barrierefreiheit und Mobilansicht – automatisch und gründlich." },
+  { icon: "paragraf", titel: "Rechtlich sauber", text: "Impressum und Datenschutzerklärung als Entwurf auf Basis Ihrer Angaben. Nichts wird erfunden, Offenes wird geklärt." },
+  { icon: "schloss", titel: "Hosting inklusive SSL", text: "Server, Zertifikat und Sicherheitsupdates übernehme ich. Sie kümmern sich um Ihren Betrieb." },
+  { icon: "puls", titel: "Immer im Blick", text: "Erreichbarkeit und SSL-Zertifikat werden laufend überwacht. Fällt etwas aus, merke ich es zuerst." },
+  { icon: "stift", titel: "Änderungen ohne Stress", text: "Neue Öffnungszeiten, Fotos oder Preise? Eine kurze Nachricht genügt. Im Pflege-Abo sind 30 Minuten pro Monat inklusive." },
+  { icon: "schluessel", titel: "Ihre Domain bleibt Ihre", text: "Die Domain läuft immer auf Ihren Namen. Und endet das Abo, bekommen Sie alle Dateien kostenlos." },
+];
+
+const schritte = [
+  { nr: "01", titel: "Kennenlernen", text: "Kostenloses Erstgespräch – gern persönlich bei Ihnen im Betrieb. Danach bekommen Sie ein Angebot zum Fixpreis." },
+  { nr: "02", titel: "Briefing", text: "Sie füllen ein kurzes Formular aus und schicken mir Texte, Fotos und Logo. Bei Fragen helfe ich weiter." },
+  { nr: "03", titel: "Entwurf", text: "Innerhalb von 14 Tagen ab vollständigem Briefing steht Ihr Entwurf. Zwei Korrekturrunden sind inklusive." },
+  { nr: "04", titel: "Livegang", text: "Nach Ihrer Freigabe geht die Seite online. Ab dann halte ich sie im Abo sicher und aktuell." },
+];
+
+const facetten = [
+  { titel: "Kurzprofil", punkte: [firma.inhaber, `Aus ${firma.ort}`, "HTL Wien West – Informationstechnologie & Medientechnik", `Gewerbe angemeldet seit ${firma.gewerbeSeit.replace(" ", "\u00a0")}`] },
+  { titel: "Schwerpunkte", punkte: ["Schnelle, schlanke Websites", "Mobil zuerst gedacht", "Barrierearme Gestaltung", "Hosting & laufende Wartung"] },
+  { titel: "Arbeitsweise", punkte: ["Moderne Werkzeuge: Astro, Tailwind CSS, GitHub", "Automatische Tests mit Lighthouse & axe", "Jede Änderung versioniert – nichts geht verloren", "Kurze Wege, direkter Kontakt"] },
+  { titel: "Werte", punkte: ["Ehrlich – keine erfundenen Inhalte", "Fair – Fixpreise, Extras nur nach Ankündigung", "Regional – aus dem Marchfeld, für das Marchfeld", "Unabhängig – Domain & Dateien gehören Ihnen"] },
+];
+
+const zielgruppen = ["Heurige & Weingüter", "Handwerk", "Friseur & Kosmetik", "Gastronomie", "Kleine Betriebe aller Art"];
+---
+<Base
+  startseite
+  titel="Webservice Marchfeld – Websites & Wartung aus Grub an der March"
+  beschreibung="Moderne Websites für Betriebe aus dem Marchfeld: Onepager ab 190 €, Hosting & Wartung ab 24 € im Monat. Persönlich, schnell und fair – von Dominik Kautz aus Grub an der March."
+>
+  <!-- ================= HERO ================= -->
+  <section id="top" class="relative isolate flex min-h-svh flex-col overflow-hidden pt-[120px] lg:pt-[136px]">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[70%] bg-[radial-gradient(60%_60%_at_50%_0%,#fbe1d1_0%,rgba(251,225,209,0)_70%)] opacity-60"></div>
+
+    <div class="wrap text-center">
+      <p class="hero-rein mx-auto mb-7 inline-flex items-center gap-2 rounded-full bg-mist px-4 py-2 text-[14px] text-muted" style="--d:60ms">
+        <span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-sienna/40 motion-reduce:animate-none"></span><span class="relative inline-flex size-2 rounded-full bg-sienna"></span></span>
+        Websites &amp; Wartung aus Grub an der March
+      </p>
+      <h1 class="t-display mx-auto max-w-[1080px]">
+        <span class="block">{zeile1.map((w, i) => <><span class="hero-wort" style={`--i:${i}`}>{w}</span>{" "}</>)}</span>
+        <span class="block italic text-slate">{zeile2.map((w, i) => <><span class="hero-wort" style={`--i:${i + zeile1.length}`}>{w}</span>{" "}</>)}</span>
+      </h1>
+      <p class="hero-rein t-lead mx-auto mt-7 max-w-[56ch] text-muted" style="--d:750ms">
+        Ich baue moderne, schnelle Websites für Heurige, Handwerk, Gastro und alle, die vor Ort gefunden werden wollen – und kümmere mich danach um Hosting, Updates und Änderungen.
+      </p>
+      <div class="hero-rein mt-9 flex flex-wrap justify-center gap-3" style="--d:900ms">
+        <a href="#kontakt" class="btn btn-fill">Kostenlos anfragen <span class="pfeil" aria-hidden="true">→</span></a>
+        <a href="#preise" class="btn btn-ghost">Pakete ansehen</a>
+      </div>
+    </div>
+
+    <!-- Bühne: Porträt + schwebende UI-Karten -->
+    <div class="hero-rein wrap relative mt-14 flex-1 pb-16 lg:mt-16" style="--d:1050ms">
+      <div class="relative mx-auto h-[380px] max-w-[1080px] sm:h-[460px] lg:h-[480px]">
+
+        <!-- Porträt -->
+        <figure class="absolute left-1/2 top-0 z-20 w-[min(240px,64vw)] -translate-x-1/2 sm:w-[280px] lg:w-[300px]">
+          <div class="schweben float overflow-hidden !rounded-[24px] p-2" style="--dauer:8s">
+            <Picture src={portrait} formats={["avif", "webp"]} widths={[300, 600, 900]} sizes="(min-width: 1024px) 300px, 70vw" alt="Dominik Kautz, Gründer von Webservice Marchfeld, lächelnd vor grauem Hintergrund" class="aspect-[4/5] w-full rounded-[18px] object-cover" loading="eager" fetchpriority="high" />
+            <figcaption class="flex items-center justify-between px-2.5 pb-1.5 pt-3 text-left">
+              <span><span class="block text-[15px] font-medium leading-tight">Dominik Kautz</span><span class="text-[13px] text-muted">Webdesign &amp; Wartung</span></span>
+              <span class="grid size-8 place-items-center rounded-full bg-peach text-sienna" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </span>
+            </figcaption>
+          </div>
+        </figure>
+
+        <!-- Karte: Überwachung -->
+        <div class="absolute left-0 top-6 z-10 w-[250px] max-sm:hidden sm:left-[1%] lg:left-[2%] lg:top-10" data-parallax="0.05">
+          <div class="schweben float p-4 text-left" style="--dauer:7s;--versatz:-2s">
+            <p class="mb-3 flex items-center justify-between gap-2 text-[13px] text-muted"><span>Überwachung</span><span class="font-medium text-ink max-sm:hidden">ihr-betrieb.at</span></p>
+            <ul class="space-y-2 text-[14px] max-sm:text-[13px]">
+              <li class="flex items-center gap-2"><span class="size-2 rounded-full bg-ink"></span>Online</li>
+              <li class="flex items-center gap-2"><span class="size-2 rounded-full bg-ink"></span>SSL-Zertifikat gültig</li>
+              <li class="flex items-center gap-2 max-sm:hidden"><span class="size-2 rounded-full bg-ink/25"></span><span class="text-muted">Letzte Prüfung: gerade eben</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Karte: Lighthouse -->
+        <div class="absolute bottom-6 left-[3%] z-10 hidden w-[250px] md:block lg:left-[9%]" data-parallax="0.09">
+          <div class="schweben float flex items-center gap-4 p-4 text-left" style="--dauer:9s;--versatz:-4s">
+            <svg width="64" height="64" viewBox="0 0 64 64" class="shrink-0 -rotate-90" role="img" aria-label={`Lighthouse Performance ${lighthouse} von 100`}>
+              <circle cx="32" cy="32" r="26" fill="none" stroke="#f2f2f3" stroke-width="6" />
+              <circle cx="32" cy="32" r="26" fill="none" stroke="#5d2a1a" stroke-width="6" stroke-linecap="round" stroke-dasharray={ringLen} stroke-dashoffset={ringLen * (1 - lighthouse / 100)} style={`--ring-len:${ringLen}px;animation:ring 1.8s var(--ease-out-soft) 1.4s both`} />
+              <text x="32" y="38" text-anchor="middle" transform="rotate(90 32 32)" font-size="17" font-family="Inter Variable, sans-serif" font-weight="500" fill="#17191c">{lighthouse}</text>
+            </svg>
+            <p class="text-[14px] leading-snug"><span class="block font-medium">Performance</span><span class="text-muted">Diese Seite im Lighthouse-Test</span></p>
+          </div>
+        </div>
+
+        <!-- Karte: Preis -->
+        <div class="absolute right-0 top-4 z-30 w-[200px] max-sm:right-[-4px] max-sm:top-[-14px] max-sm:w-[136px] sm:right-[2%] lg:right-[6%] lg:top-8" data-parallax="0.07">
+          <div class="schweben float p-4 text-left" style="--dauer:8.5s;--versatz:-1s">
+            <p class="text-[13px] text-muted">Onepager ab</p>
+            <p class="serif mt-1 text-[40px] leading-none tracking-[-0.02em] max-sm:text-[32px]">190 €</p>
+            <p class="mt-2 text-[13px] leading-snug text-muted">einmalig<span class="max-sm:hidden"> · Abo ab 24 €/Monat</span></p>
+          </div>
+        </div>
+
+        <!-- Karte: Änderungswunsch (Composer) -->
+        <div class="absolute bottom-2 right-0 z-10 hidden w-[290px] md:block lg:right-[2%]" data-parallax="0.04">
+          <div class="schweben float p-3 text-left" style="--dauer:10s;--versatz:-6s">
+            <p class="px-1 pb-2 text-[13px] text-muted">Änderungswunsch</p>
+            <div class="flex items-end gap-3 rounded-[16px] border border-line p-3">
+              <p class="flex-1 text-[14px] leading-snug">Ab Jänner haben wir Mo–Fr bis 18 Uhr offen. Bitte auf der Seite ändern 🙏</p>
+              <span class="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-white" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+              </span>
+            </div>
+            <p class="flex items-center gap-1.5 px-1 pt-2.5 text-[13px] text-sienna">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>
+              Erledigt – im Pflege-Abo inklusive
+            </p>
+          </div>
+          <span class="absolute -top-4 right-8 hidden items-center gap-1 lg:flex" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" class="text-ink"><path fill="currentColor" d="M4 2l16 9-7 2-3 7z"/></svg>
+            <span class="rounded-full bg-ink px-2 py-0.5 text-[12px] text-white">Dominik</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LEISTUNGEN ================= -->
+  <section id="leistungen" class="section bg-fog">
+    <div class="wrap">
+      <div class="grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+        <div data-reveal>
+          <p class="eyebrow">Was ich mache</p>
+          <h2 class="t-h2 mt-4">Ihr Auftritt im Netz. <span class="italic text-slate">Aus einer Hand.</span></h2>
+        </div>
+        <p data-reveal style="--d:120ms" class="t-lead max-w-[46ch] text-muted lg:justify-self-end">
+          Von der ersten Skizze bis zum laufenden Betrieb: Sie bekommen eine Website, die gut aussieht, schnell lädt und sich um sich selbst nicht kümmern muss – weil ich das tue.
+        </p>
+      </div>
+
+      <div class="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <!-- Große Karte mit Geräte-Visual -->
+        <article data-reveal class="card-white lift relative overflow-hidden p-7 md:col-span-2 lg:p-9">
+          <div class="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+            <div>
+              <Icon name="layout" />
+              <h3 class="t-h3 mt-5 !text-[clamp(26px,2.6vw,34px)]">Eine Website, die zu Ihnen passt.</h3>
+              <p class="mt-3 max-w-[42ch] text-muted">Gestaltet auf Basis einer bewährten Vorlage, abgestimmt auf Ihr Logo und Ihre Farben. Am Handy genauso stark wie am großen Bildschirm.</p>
+            </div>
+            <div aria-hidden="true" class="geraete relative h-[210px]">
+              <div class="absolute inset-y-2 left-0 right-12 rounded-[14px] bg-mist p-3">
+                <div class="flex gap-1.5"><span class="size-2 rounded-full bg-ink/15"></span><span class="size-2 rounded-full bg-ink/15"></span><span class="size-2 rounded-full bg-ink/15"></span></div>
+                <div class="mt-4 h-3 w-1/2 rounded-full bg-ink/80"></div>
+                <div class="mt-2 h-2 w-3/4 rounded-full bg-ink/15"></div>
+                <div class="mt-1.5 h-2 w-2/3 rounded-full bg-ink/15"></div>
+                <div class="mt-4 flex gap-2"><span class="h-6 w-20 rounded-full bg-ink"></span><span class="h-6 w-16 rounded-full border border-ink/40"></span></div>
+                <div class="mt-4 grid grid-cols-3 gap-2"><span class="h-12 rounded-lg bg-white"></span><span class="h-12 rounded-lg bg-peach"></span><span class="h-12 rounded-lg bg-white"></span></div>
+              </div>
+              <div class="handy absolute bottom-0 right-0 h-[190px] w-[96px] rounded-[18px] border-[5px] border-ink bg-white p-2">
+                <div class="mx-auto mb-2 h-1 w-6 rounded-full bg-ink/20"></div>
+                <div class="h-2 w-3/4 rounded-full bg-ink/80"></div>
+                <div class="mt-1.5 h-1.5 w-full rounded-full bg-ink/15"></div>
+                <div class="mt-1 h-1.5 w-2/3 rounded-full bg-ink/15"></div>
+                <div class="mt-2.5 h-4 w-12 rounded-full bg-ink"></div>
+                <div class="mt-2.5 h-12 rounded-md bg-peach"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        {leistungen.map((l, i) => (
+          <article data-reveal style={`--d:${(i % 3) * 90}ms`} class="card-white lift p-7">
+            <Icon name={l.icon} />
+            <h3 class="mt-5 font-serif text-[26px] leading-tight tracking-[-0.01em]">{l.titel}</h3>
+            <p class="mt-2.5 text-[16px] text-muted">{l.text}</p>
+          </article>
+        ))}
+        <article data-reveal style="--d:180ms" class="card-white lift flex flex-col p-7">
+          <Icon name="haus" />
+          <h3 class="mt-5 font-serif text-[26px] leading-tight tracking-[-0.01em]">Gemacht für Betriebe wie Ihren</h3>
+          <ul class="mt-4 flex flex-wrap gap-2 text-[14px]">
+            {zielgruppen.map((z) => <li class="rounded-full bg-mist px-3.5 py-1.5">{z}</li>)}
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABLAUF ================= -->
+  <section id="ablauf" class="section">
+    <div class="wrap">
+      <div data-reveal class="max-w-[760px]">
+        <p class="eyebrow">So läuft's</p>
+        <h2 class="t-h2 mt-4">Vom ersten Hallo zur fertigen Seite.</h2>
+        <p class="t-lead mt-5 max-w-[52ch] text-muted">Vier klare Schritte, ein fixer Preis. Sie wissen jederzeit, wo wir stehen.</p>
+      </div>
+
+      <ol class="schritte relative mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {schritte.map((s, i) => (
+          <li data-reveal style={`--d:${i * 110}ms`} class="card lift relative flex flex-col p-7">
+            <span class="serif text-[64px] leading-none tracking-[-0.03em] text-slate">{s.nr}</span>
+            <h3 class="mt-8 font-serif text-[26px] leading-tight">{s.titel}</h3>
+            <p class="mt-2.5 text-[16px] text-muted">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p data-reveal class="mt-8 text-[15px] text-muted">Bezahlung: 50 % bei Auftrag, 50 % nach Ihrer Freigabe – bevor die Seite online geht.</p>
+    </div>
+  </section>
+
+  <!-- ================= PREISE ================= -->
+  <section id="preise" class="section bg-fog">
+    <div class="wrap">
+      <div class="grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+        <div data-reveal>
+          <p class="eyebrow">Pakete</p>
+          <h2 class="t-h2 mt-4">Klare Fixpreise. <span class="italic text-slate">Alles auf einen Blick.</span></h2>
+        </div>
+        <p data-reveal style="--d:120ms" class="t-lead max-w-[44ch] text-muted lg:justify-self-end">
+          Einmal für die Erstellung, dann ein kleiner Monatsbetrag für Hosting und Wartung. Keine versteckten Kosten.
+        </p>
+      </div>
+
+      <div class="mt-14 grid gap-4 lg:grid-cols-3">
+        {pakete.map((p, i) => (
+          <article data-reveal style={`--d:${i * 100}ms`} class="card-white lift flex flex-col p-7 lg:p-8">
+            <div class="flex items-baseline justify-between">
+              <h3 class="font-serif text-[30px] leading-none">{p.name}</h3>
+              <span class="rounded-full bg-mist px-3 py-1 text-[13px] text-muted">{p.umfang}</span>
+            </div>
+            <p class="mt-7 flex items-baseline gap-2">
+              <span class="serif text-[64px] leading-none tracking-[-0.03em]">{p.preis} €</span>
+              <span class="text-[15px] text-muted">einmalig</span>
+            </p>
+            <p class="mt-4 text-[16px] text-muted">{p.text}</p>
+            <ul class="mt-6 space-y-2.5 border-t border-line pt-6 text-[15px]">
+              {p.punkte.map((pt) => (
+                <li class="flex gap-2.5">
+                  <svg class="mt-[3px] shrink-0 text-sienna" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>
+                  {pt}
+                </li>
+              ))}
+            </ul>
+            <a href="#kontakt" class="textlink mt-auto pt-8"><span>Paket {p.name} anfragen</span><span class="pfeil" aria-hidden="true">→</span></a>
+          </article>
+        ))}
+      </div>
+
+      <!-- Abo -->
+      <div data-reveal class="card-white mt-4 overflow-hidden">
+        <div class="grid lg:grid-cols-[0.9fr_1.6fr]">
+          <div class="border-b border-line p-7 lg:border-b-0 lg:border-r lg:p-9">
+            <h3 class="t-h3 !text-[clamp(28px,2.8vw,40px)]">Hosting &amp; Wartung im Abo</h3>
+            <p class="mt-4 text-[16px] text-muted">Zu jeder Website gehört ein Abo – damit sie sicher, schnell und aktuell bleibt. Mindestlaufzeit 12 Monate, danach monatlich kündbar.</p>
+            <dl class="mt-8 grid grid-cols-2 gap-3">
+              <div class="rounded-[16px] bg-mist p-4"><dt class="text-[14px] text-muted">Basis</dt><dd class="serif mt-1 text-[36px] leading-none tracking-[-0.02em]">24 €<span class="font-sans text-[14px] text-muted"> /Monat</span></dd></div>
+              <div class="rounded-[16px] bg-mist p-4"><dt class="text-[14px] text-muted">Pflege</dt><dd class="serif mt-1 text-[36px] leading-none tracking-[-0.02em]">39 €<span class="font-sans text-[14px] text-muted"> /Monat</span></dd></div>
+            </dl>
+          </div>
+          <div class="px-5 py-3 sm:p-5 lg:p-7">
+            <table class="w-full text-left text-[14px] sm:text-[15px]">
+              <caption class="sr-only">Leistungen im Abo Basis und Pflege</caption>
+              <thead>
+                <tr class="text-[14px] text-muted"><th scope="col" class="py-3 pr-4 font-normal">Leistung</th><th scope="col" class="w-[24%] py-3 pr-4 font-normal">Basis</th><th scope="col" class="w-[24%] py-3 font-normal">Pflege</th></tr>
+              </thead>
+              <tbody>
+                {abo.zeilen.map((z) => (
+                  <tr class="border-t border-line">
+                    <th scope="row" class="py-3.5 pr-4 font-normal">{z.leistung}</th>
+                    {[z.basis, z.pflege].map((w) => (
+                      <td class="py-3.5 pr-4">{w === true ? <><svg class="text-sienna" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span class="sr-only">inklusive</span></> : <span class="text-[14px]">{w}</span>}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div data-reveal class="mt-8 grid gap-4 text-[14px] text-muted md:grid-cols-2">
+        <p>Zusatzleistungen nach Aufwand: 45 € pro Stunde – immer erst nach Ihrem OK. Verrechnung des Abos quartalsweise im Voraus. Domainkosten zahlen Sie direkt an Ihren Anbieter, die Domain läuft auf Ihren Namen.</p>
+        <p>Alle Preise sind Endpreise. Umsatzsteuerbefreit gemäß § 6 Abs. 1 Z 27 UStG 1994 (Kleinunternehmerregelung). Nicht enthalten: Online-Shop, Buchungssysteme, mehrsprachige Seiten, Fotoshooting, Logo-Entwicklung – gern auf Anfrage.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJEKTE ================= -->
+  <section id="projekte" class="section">
+    <div class="wrap">
+      <div class="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:items-center">
+        <div data-reveal>
+          <p class="eyebrow">Projekte</p>
+          <h2 class="t-h2 mt-4">Erste Projekte entstehen gerade.</h2>
+          <p class="t-lead mt-5 max-w-[44ch] text-muted">Webservice Marchfeld ist neu. Sobald die ersten Seiten online sind und die Betriebe zustimmen, zeige ich sie hier.</p>
+          <a href="#kontakt" class="textlink mt-6"><span>Ihr Betrieb als eines der ersten Projekte?</span><span class="pfeil" aria-hidden="true">→</span></a>
+        </div>
+        <div aria-hidden="true" class="grid grid-cols-2 gap-4">
+          {[0, 1, 2, 3].map((i) => (
+            <div data-reveal style={`--d:${i * 90}ms`} class:list={["card skeleton relative overflow-hidden p-5", i % 2 === 1 && "translate-y-8"]}>
+              <div class="h-24 rounded-[12px] bg-white/80"></div>
+              <div class="mt-4 h-2.5 w-2/3 rounded-full bg-ink/10"></div>
+              <div class="mt-2 h-2 w-1/2 rounded-full bg-ink/[.07]"></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ÜBER MICH ================= -->
+  <section id="ueber-mich" class="section bg-fog">
+    <div class="wrap">
+      <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <div data-reveal class="lg:sticky lg:top-28 lg:self-start">
+          <div class="relative mx-auto max-w-[440px]">
+            <Picture src={portraitQuadrat} formats={["avif", "webp"]} widths={[400, 700, 1000]} sizes="(min-width: 1024px) 440px, 90vw" alt="Porträt von Dominik Kautz" class="aspect-square w-full rounded-[24px] object-cover" />
+            <div class="float absolute -bottom-5 left-5 right-5 flex items-center justify-between gap-3 px-4 py-3 sm:left-auto sm:right-[-16px] sm:w-[250px]">
+              <span class="text-[14px] leading-snug"><span class="block font-medium">Dominik Kautz</span><span class="text-muted">{firma.ort}</span></span>
+              <span class="grid size-10 shrink-0 place-items-center rounded-full bg-peach text-[14px] font-medium text-sienna">DK</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div data-reveal>
+            <p class="eyebrow">Über mich</p>
+            <h2 class="t-h2 mt-4">Servus, ich bin Dominik.</h2>
+            <p class="t-lead mt-6 max-w-[54ch] text-muted">
+              Ich besuche die HTL Wien West mit Schwerpunkt Informationstechnologie und Medientechnik und baue Websites für Betriebe aus meiner Region. Mein Anspruch: Seiten, die schnell laden, am Handy überzeugen und einfach funktionieren – zu einem Preis, der für kleine Betriebe Sinn ergibt.
+            </p>
+          </div>
+          <div class="mt-10 grid gap-4 sm:grid-cols-2">
+            {facetten.map((f, i) => (
+              <article data-reveal style={`--d:${(i % 2) * 100}ms`} class="card-white lift p-6">
+                <h3 class="font-serif text-[24px] leading-tight">{f.titel}</h3>
+                <ul class="mt-4 space-y-2 text-[15px]">
+                  {f.punkte.map((pt) => <li class="flex gap-2.5"><span class="mt-[9px] size-1.5 shrink-0 rounded-full bg-sienna/70"></span><span>{pt}</span></li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KONTAKT ================= -->
+  <section id="kontakt" class="section">
+    <div class="wrap">
+      <div data-reveal class="kontakt-karte relative overflow-hidden rounded-[24px] bg-peach px-6 py-14 text-sienna sm:px-12 lg:px-16 lg:py-20">
+        <div aria-hidden="true" class="pointer-events-none absolute -right-24 -top-24 size-[420px] rounded-full border border-sienna/15"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute -right-8 -top-8 size-[260px] rounded-full border border-sienna/15"></div>
+        <div class="relative grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+          <div>
+            <p class="inline-flex items-center gap-2 text-[14px]"><span class="size-1.5 rounded-full bg-sienna"></span>Kontakt</p>
+            <h2 class="t-h2 mt-4 max-w-[16ch]">Lassen Sie uns über Ihre Website reden.</h2>
+            <p class="t-lead mt-6 max-w-[48ch]">
+              Das Erstgespräch ist kostenlos und unverbindlich. Schreiben Sie mir eine E-Mail oder eine WhatsApp-Nachricht – gern komme ich auch persönlich bei Ihnen vorbei.
+            </p>
+            <div class="mt-9 flex flex-wrap gap-3">
+              <a href={`mailto:${firma.email}?subject=${encodeURIComponent("Anfrage Website")}`} class="btn btn-fill">E-Mail schreiben <span class="pfeil" aria-hidden="true">→</span></a>
+              <a href={firma.whatsapp} class="btn btn-ghost !border-sienna !text-sienna hover:!bg-sienna hover:!text-peach" rel="noopener" target="_blank">WhatsApp<span class="sr-only"> (öffnet in neuem Fenster)</span></a>
+            </div>
+          </div>
+          <ul class="space-y-3 text-[16px]">
+            <li>
+              <a href={`mailto:${firma.email}`} class="kontakt-zeile group flex items-center justify-between gap-4 rounded-[16px] bg-white/60 px-5 py-4 transition-colors hover:bg-white">
+                <span><span class="block text-[13px] opacity-80">E-Mail</span>{firma.email}</span><span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+              </a>
+            </li>
+            <li>
+              <a href={`tel:${firma.telefonLink}`} class="kontakt-zeile group flex items-center justify-between gap-4 rounded-[16px] bg-white/60 px-5 py-4 transition-colors hover:bg-white">
+                <span><span class="block text-[13px] opacity-80">Telefon</span>{firma.telefon}</span><span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+              </a>
+            </li>
+            <li class="rounded-[16px] bg-white/60 px-5 py-4">
+              <span class="block text-[13px] opacity-80">Standort</span>{firma.plz} {firma.ort} · für das ganze Marchfeld
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .skeleton::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.65) 50%, transparent 70%);
+    transform: translateX(-100%); animation: schimmer 2.8s ease-in-out infinite;
+  }
+  @keyframes schimmer { to { transform: translateX(100%); } }
+  .geraete .handy { transition: transform .8s var(--ease-out-soft); }
+  @media (hover: hover) { article:hover .geraete .handy { transform: translateY(-8px) rotate(-2deg); } }
+  @media (prefers-reduced-motion: reduce) { .skeleton::after { animation: none; display: none; } }
+</style>

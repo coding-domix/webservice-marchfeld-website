@@ -1,0 +1,41 @@
+---
+import { firma, nav } from "../lib/daten";
+import { pfad } from "../lib/pfad";
+const jahr = new Date().getFullYear();
+---
+<footer class="bg-fog text-[15px] text-muted">
+  <div class="wrap grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1.3fr_0.8fr]">
+    <div>
+      <a href={pfad()} class="flex items-center gap-2.5 text-ink">
+        <span aria-hidden="true" class="grid size-8 place-items-center rounded-[10px] bg-ink font-serif text-[19px] leading-none text-peach">W</span>
+        <span class="font-serif text-[19px] leading-none">Webservice Marchfeld</span>
+      </a>
+      <p class="mt-4 max-w-[30ch]">Websites &amp; Wartung für Betriebe aus dem Marchfeld und Umgebung.</p>
+    </div>
+    <div>
+      <h2 class="mb-3 font-sans text-sm font-medium text-ink">Seite</h2>
+      <ul class="space-y-1.5">
+        {nav.map((n) => <li><a class="hover:text-ink transition-colors" href={pfad(`#${n.id}`)}>{n.text}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="mb-3 font-sans text-sm font-medium text-ink">Kontakt</h2>
+      <ul class="space-y-1.5">
+        <li><a class="hover:text-ink transition-colors" href={`mailto:${firma.email}`}>{firma.email}</a></li>
+        <li><a class="hover:text-ink transition-colors" href={`tel:${firma.telefonLink}`}>{firma.telefon}</a></li>
+        <li>{firma.plz} {firma.ort}</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="mb-3 font-sans text-sm font-medium text-ink">Rechtliches</h2>
+      <ul class="space-y-1.5">
+        <li><a class="hover:text-ink transition-colors" href={pfad("impressum/")}>Impressum</a></li>
+        <li><a class="hover:text-ink transition-colors" href={pfad("datenschutz/")}>Datenschutz</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap flex flex-col gap-2 border-t border-ink/[.07] py-6 text-sm sm:flex-row sm:justify-between">
+    <p>© {jahr} {firma.inhaber} · {firma.name}</p>
+    <p>Porträtfoto: privat · Keine Cookies, kein Tracking</p>
+  </div>
+</footer>

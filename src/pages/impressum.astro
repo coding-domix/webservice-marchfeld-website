@@ -1,0 +1,37 @@
+---
+import Recht from "../layouts/Recht.astro";
+import { firma } from "../lib/daten";
+---
+<Recht titel="Impressum" beschreibung="Impressum von Webservice Marchfeld – Dominik Kautz, Grub an der March." stand="Dezember 2026">
+  <p>Informationen gemäß § 5 E-Commerce-Gesetz (ECG), § 63 Gewerbeordnung und Offenlegung gemäß § 25 Mediengesetz.</p>
+
+  <h2>Diensteanbieter</h2>
+  <dl>
+    <dt>Name</dt><dd>{firma.inhaber}</dd>
+    <dt>Geschäftsbezeichnung</dt><dd>{firma.name} – {firma.zusatz}</dd>
+    <dt>Rechtsform</dt><dd>Einzelunternehmen (nicht im Firmenbuch eingetragen)</dd>
+    <dt>Anschrift</dt><dd>{firma.strasse}<br />{firma.plz} {firma.ort}<br />{firma.land}</dd>
+    <dt>Telefon</dt><dd><a href={`tel:${firma.telefonLink}`}>{firma.telefon}</a></dd>
+    <dt>E-Mail</dt><dd><a href={`mailto:${firma.email}`}>{firma.email}</a></dd>
+  </dl>
+
+  <h2>Gewerbe</h2>
+  <dl>
+    <dt>Unternehmensgegenstand</dt><dd>{firma.gewerbe} (freies Gewerbe)</dd>
+    <dt>GISA-Zahl</dt><dd>{firma.gisa}</dd>
+    <dt>Gewerbebehörde</dt><dd>{firma.behoerde}</dd>
+    <dt>Kammer</dt><dd>Mitglied der Wirtschaftskammer Niederösterreich</dd>
+    <dt>Berufsrecht</dt><dd>Gewerbeordnung 1994, abrufbar unter <a href="https://www.ris.bka.gv.at" rel="noopener">www.ris.bka.gv.at</a></dd>
+    <dt>Umsatzsteuer</dt><dd>Kleinunternehmer gemäß § 6 Abs. 1 Z 27 UStG 1994</dd>
+  </dl>
+
+  <h2>Offenlegung nach § 25 Mediengesetz</h2>
+  <p>Medieninhaber und Herausgeber: {firma.inhaber}, {firma.strasse}, {firma.plz} {firma.ort}.<br />
+  Grundlegende Richtung: Information über das Leistungsangebot von {firma.name} (Erstellung, Hosting und Wartung von Websites).</p>
+
+  <h2>Urheberrecht</h2>
+  <p>Texte und Gestaltung dieser Website: {firma.inhaber}. Porträtfoto: privat, Nutzung mit Zustimmung der abgebildeten Person. Eine Verwendung ohne Zustimmung ist nicht gestattet.</p>
+
+  <h2>Haftung für Links</h2>
+  <p>Diese Website enthält Links zu Angeboten Dritter (z. B. WhatsApp). Für deren Inhalte sind ausschließlich die jeweiligen Anbieter verantwortlich. Bei Bekanntwerden von Rechtsverletzungen entferne ich solche Links umgehend.</p>
+</Recht>

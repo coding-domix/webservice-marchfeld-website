@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+import { pfad } from "../lib/pfad";
+---
+<Base titel="Seite nicht gefunden – Webservice Marchfeld" beschreibung="Diese Seite gibt es nicht.">
+  <section class="wrap grid min-h-[80svh] place-items-center pt-24 text-center">
+    <div>
+      <p class="eyebrow justify-center">Fehler 404</p>
+      <h1 class="t-h2 mt-4">Hier ist nichts – noch nicht.</h1>
+      <p class="t-lead mx-auto mt-4 max-w-[40ch] text-muted">Die Seite gibt es leider nicht. Auf der Startseite finden Sie alles Wichtige.</p>
+      <a href={pfad()} class="btn btn-fill mt-8">Zur Startseite <span class="pfeil" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</Base>

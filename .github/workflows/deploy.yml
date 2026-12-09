@@ -1,0 +1,55 @@
+name: Build & Deploy (GitHub Pages)
+
+# Baut bei jedem Push. Veröffentlicht wird erst, wenn die Repository-Variable
+# PAGES_AKTIV = true gesetzt ist (Settings → Secrets and variables → Actions → Variables)
+# oder der Workflow manuell gestartet wird. So bleibt die Live-Schaltung eine bewusste Entscheidung.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Pages konfigurieren
+        id: pages
+        if: github.event_name != 'pull_request' && (vars.PAGES_AKTIV == 'true' || github.event_name == 'workflow_dispatch')
+        uses: actions/configure-pages@v5
+      - run: npm ci
+      - name: Build
+        run: npm run build
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - name: Artefakt hochladen
+        if: steps.pages.outcome == 'success'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && (vars.PAGES_AKTIV == 'true' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

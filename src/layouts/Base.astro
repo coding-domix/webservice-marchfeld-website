@@ -1,0 +1,67 @@
+---
+import "@fontsource-variable/source-serif-4";
+import "@fontsource-variable/inter";
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import serifLatin from "@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url";
+import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+
+interface Props { titel: string; beschreibung: string; startseite?: boolean; }
+const { titel, beschreibung, startseite = false } = Astro.props;
+const kanonisch = new URL(Astro.url.pathname, Astro.site).href;
+// Vorschau unter *.github.io (Unterpfad) nicht indexieren – erst mit eigener Domain.
+const vorschau = import.meta.env.BASE_URL !== "/";
+const favicon = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#17191c"/><text x="32" y="45" font-family="Georgia,serif" font-size="38" text-anchor="middle" fill="#fbe1d1">W</text></svg>')}`;
+---
+<!doctype html>
+<html lang="de-AT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{titel}</title>
+  <meta name="description" content={beschreibung} />
+  <link rel="canonical" href={kanonisch} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_AT" />
+  <meta property="og:title" content={titel} />
+  <meta property="og:description" content={beschreibung} />
+  <meta property="og:url" content={kanonisch} />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href={favicon} />
+  <link rel="preload" href={serifLatin} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+  {vorschau && <meta name="robots" content="noindex, nofollow" />}
+  <script is:inline>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-white">Zum Inhalt springen</a>
+  <Nav startseite={startseite} />
+  <main id="main"><slot /></main>
+  <Footer />
+
+  <script>
+    // Sanftes Einblenden beim Scrollen
+    const els = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((eintraege) => {
+        for (const e of eintraege) if (e.isIntersecting) { e.target.classList.add("sichtbar"); io.unobserve(e.target); }
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+      els.forEach((el) => io.observe(el));
+    } else els.forEach((el) => el.classList.add("sichtbar"));
+
+    // Leichte Parallaxe für schwebende Hero-Karten
+    const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const px = document.querySelectorAll<HTMLElement>("[data-parallax]");
+    if (!ruhig && px.length) {
+      let tick = false;
+      const setze = () => {
+        const y = Math.min(window.scrollY, 900);
+        px.forEach((el) => { el.style.transform = `translate3d(0, ${(-y * Number(el.dataset.parallax)).toFixed(1)}px, 0)`; });
+        tick = false;
+      };
+      window.addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(setze); } }, { passive: true });
+    }
+  </script>
+</body>
+</html>
