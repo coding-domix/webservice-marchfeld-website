@@ -10,6 +10,10 @@ Stand 09.12.2026, nach Abgleich mit den Unterlagen in „Gewerbe & Behörden“.
 - WhatsApp: 0660 7686655 ist über WhatsApp erreichbar.
 - Anschrift: steht nur im Impressum (gesetzlich vorgeschrieben, § 5 ECG / § 63 GewO). Überall sonst „Aus dem Marchfeld“.
 
+## Live-Schaltung
+- 09.12.2026: DNS bei IONOS gesetzt (A/AAAA für @, CNAME für www), Custom Domain in GitHub Pages eingetragen. Mail-Records unverändert.
+- Zu prüfen: HTTPS erzwingen (Settings → Pages), danach Seite auf https://webservice-marchfeld.at ansehen.
+
 ## Noch offen
 1. **WKO-Fachgruppe**: In den Unterlagen steht sie nicht (WKO-Post fehlt noch). Das Impressum nennt nur „Mitglied der Wirtschaftskammer Niederösterreich“. Eine Fachgruppe ist für § 5 ECG nicht nötig; wer sie ergänzen will, trägt sie nach Erhalt der WKO-Post ein.
 2. **Hero-Headline**: vorläufig, wird später überarbeitet.
