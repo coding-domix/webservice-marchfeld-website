@@ -1,6 +1,6 @@
 # Webservice Marchfeld – Firmenwebsite
 
-One-Pager für **Webservice Marchfeld – Websites & Wartung** (Dominik Kautz, Grub an der March).
+One-Pager für **Webservice Marchfeld – Websites & Wartung** (Dominik Kautz, Marchfeld).
 Gestaltung angelehnt an den Stil „Steep“ (refero.design): Ink/Weiß/Grautöne, ein Akzent (Peach + Sienna),
 Serif-Überschriften (Source Serif 4), Text in Inter – beide Schriften lokal eingebunden, kein CDN, keine Cookies, kein Tracking.
 

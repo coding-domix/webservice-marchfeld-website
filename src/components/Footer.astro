@@ -23,7 +23,7 @@ const jahr = new Date().getFullYear();
       <ul class="space-y-1.5">
         <li><a class="hover:text-ink transition-colors" href={`mailto:${firma.email}`}>{firma.email}</a></li>
         <li><a class="hover:text-ink transition-colors" href={`tel:${firma.telefonLink}`}>{firma.telefon}</a></li>
-        <li>{firma.plz} {firma.ort}</li>
+        <li>Aus dem Marchfeld</li>
       </ul>
     </div>
     <div>
@@ -36,6 +36,6 @@ const jahr = new Date().getFullYear();
   </div>
   <div class="wrap flex flex-col gap-2 border-t border-ink/[.07] py-6 text-sm sm:flex-row sm:justify-between">
     <p>© {jahr} {firma.inhaber} · {firma.name}</p>
-    <p>Porträtfoto: privat · Keine Cookies, kein Tracking</p>
+    <p>Porträtfoto: Dominik Kautz · Keine Cookies, kein Tracking</p>
   </div>
 </footer>

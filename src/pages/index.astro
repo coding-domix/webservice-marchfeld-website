@@ -31,7 +31,7 @@ const schritte = [
 ];
 
 const facetten = [
-  { titel: "Kurzprofil", punkte: [firma.inhaber, `Aus ${firma.ort}`, "HTL Wien West – Informationstechnologie & Medientechnik", `Gewerbe angemeldet seit ${firma.gewerbeSeit.replace(" ", "\u00a0")}`] },
+  { titel: "Kurzprofil", punkte: [firma.inhaber, "Aus dem Marchfeld", "HTL Wien West – Informationstechnologie & Medientechnik", `Gewerbe angemeldet seit ${firma.gewerbeSeit.replace(" ", "\u00a0")}`] },
   { titel: "Schwerpunkte", punkte: ["Schnelle, schlanke Websites", "Mobil zuerst gedacht", "Barrierearme Gestaltung", "Hosting & laufende Wartung"] },
   { titel: "Arbeitsweise", punkte: ["Moderne Werkzeuge: Astro, Tailwind CSS, GitHub", "Automatische Tests mit Lighthouse & axe", "Jede Änderung versioniert – nichts geht verloren", "Kurze Wege, direkter Kontakt"] },
   { titel: "Werte", punkte: ["Ehrlich – keine erfundenen Inhalte", "Fair – Fixpreise, Extras nur nach Ankündigung", "Regional – aus dem Marchfeld, für das Marchfeld", "Unabhängig – Domain & Dateien gehören Ihnen"] },
@@ -41,8 +41,8 @@ const zielgruppen = ["Heurige & Weingüter", "Handwerk", "Friseur & Kosmetik", "
 ---
 <Base
   startseite
-  titel="Webservice Marchfeld – Websites & Wartung aus Grub an der March"
-  beschreibung="Moderne Websites für Betriebe aus dem Marchfeld: Onepager ab 190 €, Hosting & Wartung ab 24 € im Monat. Persönlich, schnell und fair – von Dominik Kautz aus Grub an der March."
+  titel="Webservice Marchfeld – Websites & Wartung für das Marchfeld"
+  beschreibung="Moderne Websites für Betriebe aus dem Marchfeld: Onepager ab 190 €, Hosting & Wartung ab 24 € im Monat. Persönlich, schnell und fair – von Dominik Kautz aus dem Marchfeld."
 >
   <!-- ================= HERO ================= -->
   <section id="top" class="relative isolate flex min-h-svh flex-col overflow-hidden pt-[120px] lg:pt-[136px]">
@@ -51,7 +51,7 @@ const zielgruppen = ["Heurige & Weingüter", "Handwerk", "Friseur & Kosmetik", "
     <div class="wrap text-center">
       <p class="hero-rein mx-auto mb-7 inline-flex items-center gap-2 rounded-full bg-mist px-4 py-2 text-[14px] text-muted" style="--d:60ms">
         <span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-sienna/40 motion-reduce:animate-none"></span><span class="relative inline-flex size-2 rounded-full bg-sienna"></span></span>
-        Websites &amp; Wartung aus Grub an der March
+        Websites &amp; Wartung aus dem Marchfeld
       </p>
       <h1 class="t-display mx-auto max-w-[1080px]">
         <span class="block">{zeile1.map((w, i) => <><span class="hero-wort" style={`--i:${i}`}>{w}</span>{" "}</>)}</span>
@@ -331,7 +331,7 @@ const zielgruppen = ["Heurige & Weingüter", "Handwerk", "Friseur & Kosmetik", "
           <div class="relative mx-auto max-w-[440px]">
             <Picture src={portraitQuadrat} formats={["avif", "webp"]} widths={[400, 700, 1000]} sizes="(min-width: 1024px) 440px, 90vw" alt="Porträt von Dominik Kautz" class="aspect-square w-full rounded-[24px] object-cover" />
             <div class="float absolute -bottom-5 left-5 right-5 flex items-center justify-between gap-3 px-4 py-3 sm:left-auto sm:right-[-16px] sm:w-[250px]">
-              <span class="text-[14px] leading-snug"><span class="block font-medium">Dominik Kautz</span><span class="text-muted">{firma.ort}</span></span>
+              <span class="text-[14px] leading-snug"><span class="block font-medium">Dominik Kautz</span><span class="text-muted">Aus dem Marchfeld</span></span>
               <span class="grid size-10 shrink-0 place-items-center rounded-full bg-peach text-[14px] font-medium text-sienna">DK</span>
             </div>
           </div>
@@ -390,7 +390,7 @@ const zielgruppen = ["Heurige & Weingüter", "Handwerk", "Friseur & Kosmetik", "
               </a>
             </li>
             <li class="rounded-[16px] bg-white/60 px-5 py-4">
-              <span class="block text-[13px] opacity-80">Standort</span>{firma.plz} {firma.ort} · für das ganze Marchfeld
+              <span class="block text-[13px] opacity-80">Standort</span>Aus dem Marchfeld · für die ganze Region
             </li>
           </ul>
         </div>

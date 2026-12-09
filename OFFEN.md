@@ -1,13 +1,17 @@
 # Offene Angaben vor dem Livegang
 
-Bitte bestätigen oder korrigieren (Stand 09.12.2026):
+Stand 09.12.2026, nach Abgleich mit den Unterlagen in „Gewerbe & Behörden“.
 
-1. **Wortlaut Gewerbe** im Impressum: „Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik“ – mit GISA-Auszug abgleichen.
-2. **WKO-Fachgruppe**: Im Impressum steht nur „Mitglied der Wirtschaftskammer Niederösterreich“. Fachgruppe (vermutlich UBIT) laut WKO-Post ergänzen.
-3. **UID-Nummer**: keine angegeben (Kleinunternehmer). Falls eine UID existiert, im Impressum ergänzen.
-4. **Firmenbuch**: Impressum sagt „nicht im Firmenbuch eingetragen“ – bestätigen.
-5. **Porträtfoto**: Wer hat es fotografiert? Bei Fotograf/in: Nutzungsrecht für die Website klären und Namen im Bildnachweis nennen (derzeit „privat“).
-6. **WhatsApp**: Ist 0660 7686655 auf WhatsApp erreichbar und soll die Nummer dafür verwendet werden?
-7. **Lighthouse-Karte im Hero**: zeigt 100 (gemessen 09.12.2026, mobil; Schwankung 99–100 zwischen Läufen). Nach größeren Änderungen `npm run qa` und Wert in `src/pages/index.astro` (`lighthouse`) anpassen.
-8. **Headline** „Websites für Betriebe aus dem Marchfeld. Einfach, schön, fair.“ – vorläufig.
-9. **Hosting-Angabe im Vertrag** (§ 7: Cloudflare Pages oder Netlify) – die eigene Seite läuft auf GitHub Pages. Für Kundenseiten ggf. Vertrag um GitHub Pages ergänzen.
+## Erledigt / bestätigt
+- Gewerbewortlaut: „Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik“ (freies Gewerbe), GISA-Zahl 40445014, BH Gänserndorf – stimmt mit dem GISA-Auszug vom 04.12.2026 überein.
+- Firmenbuch: nicht eingetragen (Feld in der Gewerbeanmeldung leer gelassen) – Impressum sagt das so.
+- UID: keine (Kleinunternehmer) – Impressum nennt keine. Sobald eine UID vergeben wird, im Impressum ergänzen.
+- Porträt: Dominik hat die vollen Rechte, Bildnachweis „Porträtfoto: Dominik Kautz“.
+- WhatsApp: 0660 7686655 ist über WhatsApp erreichbar.
+- Anschrift: steht nur im Impressum (gesetzlich vorgeschrieben, § 5 ECG / § 63 GewO). Überall sonst „Aus dem Marchfeld“.
+
+## Noch offen
+1. **WKO-Fachgruppe**: In den Unterlagen steht sie nicht (WKO-Post fehlt noch). Das Impressum nennt nur „Mitglied der Wirtschaftskammer Niederösterreich“. Eine Fachgruppe ist für § 5 ECG nicht nötig; wer sie ergänzen will, trägt sie nach Erhalt der WKO-Post ein.
+2. **Hero-Headline**: vorläufig, wird später überarbeitet.
+3. **Lighthouse-Karte im Hero**: zeigt 100 (gemessen 09.12.2026, mobil, Schwankung 99–100). Nach größeren Änderungen `npm run qa` und Wert in `src/pages/index.astro` (`lighthouse`) anpassen.
+4. **Hosting-Angabe im Vertrag** (§ 7: Cloudflare Pages oder Netlify): Die eigene Seite läuft auf GitHub Pages. Für Kundenseiten ggf. Vertrag anpassen.

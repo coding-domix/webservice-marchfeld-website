@@ -1,6 +1,7 @@
 ---
 import Recht from "../layouts/Recht.astro";
 import { firma } from "../lib/daten";
+import { pfad } from "../lib/pfad";
 ---
 <Recht titel="Datenschutzerklärung" beschreibung="Datenschutzerklärung von Webservice Marchfeld: keine Cookies, kein Tracking, Hosting über GitHub Pages." stand="Dezember 2026">
   <h2>Kurz zusammengefasst</h2>
@@ -11,7 +12,7 @@ import { firma } from "../lib/daten";
   </ul>
 
   <h2>Verantwortlicher</h2>
-  <p>{firma.inhaber}, {firma.name}<br />{firma.strasse}, {firma.plz} {firma.ort}, {firma.land}<br />
+  <p>{firma.inhaber}, {firma.name} (Anschrift siehe <a href={pfad("impressum/")}>Impressum</a>)<br />
   Telefon: <a href={`tel:${firma.telefonLink}`}>{firma.telefon}</a><br />
   E-Mail für Datenschutzanfragen: <a href={`mailto:${firma.emailDatenschutz}`}>{firma.emailDatenschutz}</a></p>
 
