@@ -15,7 +15,7 @@ Stand 09.12.2026, nach Abgleich mit den Unterlagen in „Gewerbe & Behörden“.
 - Zu prüfen: HTTPS erzwingen (Settings → Pages), danach Seite auf https://webservice-marchfeld.at ansehen.
 
 ## Noch offen
-1. **WKO-Fachgruppe**: In den Unterlagen steht sie nicht (WKO-Post fehlt noch). Das Impressum nennt nur „Mitglied der Wirtschaftskammer Niederösterreich“. Eine Fachgruppe ist für § 5 ECG nicht nötig; wer sie ergänzen will, trägt sie nach Erhalt der WKO-Post ein.
+1. ~~WKO-Fachgruppe~~ erledigt 17.12.2026 (WKO-Mitgliederauszug): FG Unternehmensberatung, Buchhaltung und Informationstechnologie, Berufsgruppe IT-Dienstleistung, im Impressum eingetragen.
 2. **Hero-Headline**: vorläufig, wird später überarbeitet.
 3. **Lighthouse-Karte im Hero**: zeigt 100 (gemessen 09.12.2026, mobil, Schwankung 99–100). Nach größeren Änderungen `npm run qa` und Wert in `src/pages/index.astro` (`lighthouse`) anpassen.
 4. **Hosting-Angabe im Vertrag** (§ 7: Cloudflare Pages oder Netlify): Die eigene Seite läuft auf GitHub Pages. Für Kundenseiten ggf. Vertrag anpassen.
